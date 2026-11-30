@@ -904,21 +904,51 @@
         
         document.getElementById('authForm')?.addEventListener('submit', async (e) => { e.preventDefault(); const { error } = await supabaseClient.auth.signInWithPassword({ email: document.getElementById('auth-email').value, password: document.getElementById('auth-password').value }); if (!error) { document.getElementById('authModal').classList.add('hidden'); document.getElementById('authForm').reset(); } else alert(error.message); });
         
-        document.getElementById('signupSubmitBtn')?.addEventListener('click', async (e) => { 
-            e.preventDefault(); 
-            const email = document.getElementById('auth-email').value; 
-            const pass = document.getElementById('auth-password').value; 
-            const role = document.getElementById('signup-role').value; 
-            const isTeacher = role === 'teacher';
-            const { error: e1 } = await supabaseClient.auth.signUp({ email, password: pass, options: { data: { is_teacher: isTeacher } } }); 
-            if (e1) return alert(e1.message); 
-            const { error: e2 } = await supabaseClient.auth.signInWithPassword({ email, password: pass }); 
-            if (!e2) { 
-                await supabaseClient.from('profiles').upsert({ id: (await supabaseClient.auth.getUser()).data.user.id, is_teacher: isTeacher }, { onConflict: 'id' });
-                document.getElementById('authModal').classList.add('hidden'); 
-                document.getElementById('authForm').reset(); 
-            } 
-        });
+        document.getElementById('signupSubmitBtn')?.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('auth-email').value.trim().toLowerCase();
+    const pass = document.getElementById('auth-password').value;
+    const role = document.getElementById('signup-role').value;
+    const isTeacher = role === 'teacher';
+
+    // 1. Проверяем всё ДО отправки — с понятными сообщениями на русском
+    const emailOk = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    if (!emailOk) {
+        return alert('Проверьте почту: нужен формат имя@домен.ru — латиницей, с собачкой и точкой.\n\nПочты на кириллице (например, имя@mail.ru) пока не поддерживаются — используйте латинский вариант.');
+    }
+    if (pass.length < 6) {
+        return alert('Пароль должен быть не короче 6 символов. Придумайте подлиннее.');
+    }
+
+    // 2. Регистрация
+    const { error: e1 } = await supabaseClient.auth.signUp({ email, password: pass, options: { data: { is_teacher: isTeacher } } });
+    if (e1) {
+        const m = e1.message.toLowerCase();
+        if (m.includes('already registered') || m.includes('already exists')) {
+            return alert('Аккаунт с этой почтой уже существует.\n\nНажмите синюю кнопку «Войти» и введите тот же пароль — вы попадёте в свой профиль.');
+        }
+        return alert('Не получилось зарегистрироваться: ' + e1.message);
+    }
+
+    // 3. Успешная регистрация — сразу входим
+    const { error: e2 } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+    if (e2) {
+        // Сессии нет: например, включено подтверждение почты — это не поломка
+        alert('Аккаунт создан!\n\nЕсли на почту пришло письмо с подтверждением — подтвердите почту по ссылке из него, потом войдите.');
+        return;
+    }
+
+    // 4. Профиль создаём только когда точно вошли
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (user) {
+        await supabaseClient.from('profiles').upsert({ id: user.id, is_teacher: isTeacher }, { onConflict: 'id' });
+        document.getElementById('authModal').classList.add('hidden');
+        document.getElementById('authForm').reset();
+        alert('Готово! Вы зарегистрированы и вошли 🎉');
+    }
+});
+
+        ;
 
         document.getElementById('forgotPasswordBtn')?.addEventListener('click', async () => { const email = document.getElementById('auth-email').value; if (!email) return alert("Введите email!"); const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin }); if (error) alert(error.message); else alert("Письмо отправлено на " + email); });
         const handleOAuth = async (p) => { const { error } = await supabaseClient.auth.signInWithOAuth({ provider: p, options: { redirectTo: window.location.origin } }); if (error) alert(error.message); };
