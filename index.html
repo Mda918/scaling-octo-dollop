@@ -661,7 +661,13 @@
             document.getElementById('detail-views').innerText = `👁️ ${project.views || 0}`;
             document.getElementById('detail-max-participants').innerText = project.max_participants > 0 ? project.max_participants : 'Без лимита';
             
-            supabaseClient.rpc('increment_views', { project_id: project.id }).then(() => { project.views = (project.views || 0) + 1; document.getElementById('detail-views').innerText = `👁️ ${project.views}`; });
+            const viewKey = 'viewed_project_' + project.id; const today = new Date().toDateString();
+if (localStorage.getItem(viewKey) !== today) {
+    localStorage.setItem(viewKey, today);
+    supabaseClient.rpc('increment_views', { project_id: project.id }).then(() => { project.views = (project.views || 0) + 1; document.getElementById('detail-views').innerText = `👁️ ${project.views}`; });
+} else {
+    document.getElementById('detail-views').innerText = `👁️ ${project.views || 0}`;
+}
             
             const statusEl = document.getElementById('detail-status'); 
             if (project.is_completed) { statusEl.innerText = 'Завершен (Пример)'; statusEl.className = 'bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded font-bold'; } 
@@ -1020,7 +1026,34 @@
 
         document.getElementById('toggleUrgency')?.addEventListener('change', renderProjects);
 
-        checkUser();
+        checkUser();window.showToast = function(text, isError = false) {
+    const t = document.getElementById('toast');
+    if (!t) { alert(text); return; }
+    t.textContent = text;
+    t.classList.remove('bg-red-600', 'bg-emerald-600', 'text-white');
+    t.classList.add(isError ? 'bg-red-600' : 'bg-emerald-600', 'text-white');
+    t.classList.remove('hidden');
+    t.style.opacity = '1';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+        t.style.opacity = '0';
+        setTimeout(() => t.classList.add('hidden'), 400);
+    }, isError ? 5000 : 3000);
+}
+window.alert = function(msg) {
+    const s = String(msg);
+    const isErr = /ошиб|failed|нельз|попроб|коротк|пуст|войдите|ждите/i.test(s);
+    showToast(s, isErr);
+}
+window.addEventListener('unhandledrejection', (e) => {
+    const msg = String(e.reason?.message || e.reason || '');
+    if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
+        e.preventDefault();
+        showToast('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.', true);
+    }
+});
+
     </script>
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 hidden px-5 py-3 rounded-xl shadow-lg font-bold text-sm no-print" style="max-width: 90vw; z-index: 10001; white-space: pre-line; transition: opacity 0.4s; opacity: 0;"></div>
 </body>
 </html>
