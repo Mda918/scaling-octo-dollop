@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html>  
 <html lang="ru">
 
 <head>
@@ -428,6 +428,16 @@ html.dark #calendarPopup * {
     color: #111827 !important;
 }
   
+
+        /* ===== НОВОЕ: бейджи, уведомления, витрина, прогресс ===== */
+        .badge-urgent { background: #ef4444 !important; color: #ffffff !important; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; display: inline-block; }
+        .badge-original { background: #10b981 !important; color: #ffffff !important; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; display: inline-block; }
+        #notifList .notif-item.unread { background: rgba(59, 130, 246, 0.15); }
+        #notifList .notif-item { border-radius: 0.75rem; padding: 0.6rem 0.8rem; cursor: pointer; }
+        .progress-track { height: 8px; border-radius: 9999px; background: #e5e7eb; overflow: hidden; }
+        html.dark .progress-track { background: #374151; }
+        .progress-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); transition: width 0.4s; }
+        .countdown-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; display: inline-block; }
     </style>
 
 </head>
@@ -442,12 +452,12 @@ html.dark #calendarPopup * {
                 <div id="auth-block-desktop" class="flex items-center gap-2"><button id="loginBtn"
                         class="text-blue-600 dark:text-blue-400 font-medium hover:underline">Войти /
                         Регистрация</button></div>
-                <button id="openModalBtn"
+                <button id="openModalBtn" title="Создать проект"
                     class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition">+
                     Создать</button>
             </div>
             <div class="flex md:hidden items-center gap-2">
-                <button id="openModalBtnMobile"
+                <button id="openModalBtnMobile" title="Создать проект"
                     class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">+
                     Создать</button>
                 <button id="mobileMenuBtn"
@@ -573,7 +583,7 @@ html.dark #calendarPopup * {
         <div class="modal-card rounded-xl shadow-lg w-full max-w-3xl mx-auto my-4 md:my-8 relative animate-modal-pop bg-white dark:bg-gray-800"
             id="print-section" style="max-height: 85vh; overflow-y: auto;">
 
-            <button id="closeDetailBtn"
+            <button id="closeDetailBtn" title="Закрыть"
                 class="absolute top-3 right-3 text-gray-500 hover:text-red-500 font-bold text-xl bg-white dark:bg-gray-700 rounded-full p-1 z-10 no-print">&times;</button>
             <img id="detail-image" src="" class="w-full h-48 md:h-64 object-cover rounded-t-xl hidden">
             <div class="p-4 md:p-6 w-full max-w-full overflow-hidden">
@@ -690,6 +700,7 @@ html.dark #calendarPopup * {
                 <div><label class="block text-xs font-medium mb-1">О себе</label><textarea id="profile-bio" rows="2"
                         class="w-full border rounded-lg px-3 py-2 text-sm dark:bg-gray-700 dark:border-gray-600"></textarea>
                 </div>
+                                <div><div id="profileProgressLabel" class="text-xs font-medium mb-1">Профиль заполнен…</div><div class="progress-track"><div id="profileProgressFill" class="progress-fill" style="width:0%"></div></div></div>
                 <button type="submit" class="bg-green-600 text-white font-bold py-2 rounded-lg mt-2">Сохранить</button>
             </form>
         </div>
@@ -752,7 +763,7 @@ html.dark #calendarPopup * {
             style="max-height: 90vh; overflow-y: auto;">
 
 
-            <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-500 font-bold text-xl">&times;</button>
+            <button id="closeModalBtn" title="Закрыть" class="absolute top-4 right-4 text-gray-500 font-bold text-xl">&times;</button>
             <h2 id="modalTitle" class="text-xl font-bold mb-4">Новое объявление</h2>
             <form id="projectForm" class="flex flex-col gap-3">
                 <div><label class="block text-xs font-medium mb-1">Тема</label><input type="text" id="input-title"
@@ -791,14 +802,14 @@ html.dark #calendarPopup * {
                     <div class="flex gap-2"><input type="text" id="input-start"
                             class="w-full border rounded-lg px-3 py-2 text-sm dark:bg-gray-700 dark:border-gray-600"
                             placeholder="например: 01.02.2027 или пусто"><button type="button"
-                            onclick="openCalendar('input-start',this)"
+                            onclick="openCalendar('input-start',this)" title="Выбрать дату"
                             class="bg-blue-600 text-white px-3 rounded-lg">📅</button></div>
                 </div>
                 <div><label class="block text-xs font-medium mb-1">Сроки — до какого числа (ДД.ММ.ГГГГ)</label>
                     <div class="flex gap-2"><input type="text" id="input-deadline"
                             class="w-full border rounded-lg px-3 py-2 text-sm dark:bg-gray-700 dark:border-gray-600"
                             placeholder="например: 15.03.2027 или Постоянно"><button type="button"
-                            onclick="openCalendar('input-deadline',this)"
+                            onclick="openCalendar('input-deadline',this)" title="Выбрать дату"
                             class="bg-blue-600 text-white px-3 rounded-lg">📅</button></div>
                 </div>
         <div><label class="block text-xs font-medium mb-1">Кто нужен?</label><select id="input-role"
@@ -823,7 +834,8 @@ html.dark #calendarPopup * {
                 type="text" id="input-doc-url"
                 class="w-full border rounded-lg px-3 py-2 text-sm dark:bg-gray-700 dark:border-gray-600"
                 placeholder="https://docs.google.com/..."></div>
-        <button type="submit" id="submitBtn"
+                <div><label class="flex items-center gap-2 text-xs font-medium cursor-pointer"><input type="checkbox" id="input-urgent" class="w-4 h-4"> Ищу участников срочно 🔥</label></div>
+        <button type="submit" id="submitBtn" title="Опубликовать объявление"
             class="bg-blue-600 text-white font-bold py-2 rounded-lg mt-2">Опубликовать</button>
         </form>
     </div>
@@ -863,7 +875,7 @@ html.dark #calendarPopup * {
                         title="Статус"></span>
                     <p class="text-xs text-gray-500" id="chatSubtitle"></p>
                 </div>
-                <div class="flex items-center gap-4"><button id="reportBtn"
+                <div class="flex items-center gap-4"><button id="reportBtn" title="Пожаловаться"
                         class="text-orange-500 text-xl">🚩</button><button id="closeChatBtn"
                         class="text-gray-500 font-bold text-2xl">&times;</button></div>
             </div>
@@ -1044,7 +1056,53 @@ html.dark #calendarPopup * {
         onclick="this.classList.add('hidden'); this.classList.remove('flex');"><img id="zoomedImage" src=""
             class="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"></div>
 
-    <script>
+    
+    <!-- ===== НОВЫЕ ЭЛЕМЕНТЫ: конфетти, колокольчик, онлайн, витрина, что нового ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Колокольчик уведомлений (справа внизу) -->
+    <button id="bellBtn" title="Уведомления" class="no-print fixed bottom-4 right-4 w-12 h-12 rounded-full bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-2xl z-[5000] relative">🔔<span id="bellDot" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full text-white text-[10px] font-bold flex items-center justify-center px-1">0</span></button>
+
+    <!-- Окно уведомлений -->
+    <div id="notifModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-2 no-print">
+        <div class="modal-card rounded-xl shadow-lg w-full max-w-md relative animate-modal-pop bg-white dark:bg-gray-800">
+            <div class="p-3 border-b flex justify-between items-center bg-gray-50 dark:bg-gray-700 rounded-t-xl flex-shrink-0">
+                <h3 class="font-bold">Уведомления</h3>
+                <div class="flex items-center gap-4"><button id="markAllReadBtn" title="Отметить всё прочитанным" class="text-xs text-blue-600 font-bold">Прочитать всё</button><button id="closeNotifBtn" title="Закрыть" class="text-gray-500 font-bold text-2xl">&times;</button></div>
+            </div>
+            <div id="notifList" class="p-4 flex flex-col gap-2 overflow-y-auto" style="max-height: 60vh;"></div>
+        </div>
+    </div>
+
+    <!-- Счётчик онлайна (над колокольчиком) -->
+    <div id="onlineBadge" title="На сайте за последние 5 минут" class="no-print fixed bottom-20 right-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg rounded-full px-3 py-1.5 text-xs font-bold z-[5000] flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>
+        <span id="onlineCount">—</span>
+    </div>
+
+    <!-- Что нового (слева внизу) -->
+    <button id="changelogBtn" title="История обновлений" class="no-print fixed bottom-4 left-4 bg-indigo-600 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg z-[5000]">Что нового 🎁</button>
+    <div id="changelogModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-2 no-print">
+        <div class="modal-card rounded-xl shadow-lg p-6 w-full max-w-md relative animate-modal-pop bg-white dark:bg-gray-800">
+            <button id="closeChangelogBtn" title="Закрыть" class="absolute top-4 right-4 text-gray-500 font-bold text-xl">&times;</button>
+            <h2 class="text-xl font-bold mb-4">Что нового</h2>
+            <div id="changelogList" class="flex flex-col gap-4 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Витрина завершённых проектов (над «Что нового») -->
+    <button id="showcaseBtn" title="Завершённые проекты" class="no-print fixed bottom-16 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg z-[5000]">Витрина 🏆</button>
+    <div id="showcaseModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-2 no-print">
+        <div class="modal-card rounded-xl shadow-lg w-full max-w-3xl relative animate-modal-pop bg-white dark:bg-gray-800">
+            <div class="p-3 border-b flex justify-between items-center bg-emerald-50 dark:bg-gray-700 rounded-t-xl flex-shrink-0">
+                <h3 class="font-bold text-emerald-800 dark:text-emerald-300">Витрина: завершённые проекты 🏆</h3>
+                <button id="closeShowcaseBtn" title="Закрыть" class="text-gray-500 font-bold text-2xl">&times;</button>
+            </div>
+            <div id="showcaseList" class="p-4 flex flex-col gap-3 overflow-y-auto" style="max-height: 75vh;"></div>
+        </div>
+    </div>
+
+<script>
         const themeIcon = document.getElementById('themeIcon'), settingsThemeIcon = document.getElementById('settingsThemeIcon');
         function updateThemeIcon() { if (document.documentElement.classList.contains('dark')) { if (themeIcon) themeIcon.innerText = '☀️'; if (settingsThemeIcon) settingsThemeIcon.innerText = '☀️ Светлая'; } else { if (themeIcon) themeIcon.innerText = '🌙'; if (settingsThemeIcon) settingsThemeIcon.innerText = '🌙 Тёмная'; } }
         updateThemeIcon();
@@ -1225,6 +1283,8 @@ html.dark #calendarPopup * {
                 statusBadges += '<span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold ml-1">Закрыт</span>';
             }
 
+                        if (p.is_urgent && !p.is_completed && p.status === 'open') statusBadges += '<span class="badge-urgent ml-1">Срочно 🔥</span>';
+            const chipD = getDeadlineChip(p.deadline); if (chipD && !p.is_completed) statusBadges += '<span class="countdown-chip ml-1" style="background:' + chipD.cls + ';color:#fff">' + chipD.text + '</span>';
             let urgencyBar = '';
             if (showUrgency && !p.is_completed && p.status === 'open') {
                 const urgency = calculateUrgency(p.deadline);
@@ -1286,7 +1346,7 @@ html.dark #calendarPopup * {
             const img = document.getElementById('detail-image'); if (project.image_url) { img.src = project.image_url; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
             const isAuthor = currentUser && String(project.user_id) === String(currentUser.id); const isApproved = myApprovedProjectIds.includes(String(project.id)); let buttonsHTML = '';
             const safeTitle = escapeJSString(project.title);
-            buttonsHTML += `<button onclick="navigator.clipboard.writeText(window.location.origin + '/?project=' + ${project.id}); alert('Ссылка скопирована!');" class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg text-sm font-bold border">🔗 Поделиться</button>`;
+            buttonsHTML += `<button onclick="navigator.clipboard.writeText(location.origin + location.pathname + '?project=' + ${project.id}).then(() => showToast('🔗 Ссылка скопирована!')).catch(() => prompt('Скопируйте ссылку:', window.location.href));" class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg text-sm font-bold border">🔗 Поделиться</button>`;
             buttonsHTML += `<button onclick="window.print()" class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg text-sm font-bold border">🖨️ В PDF</button>`;
 
             if (isAuthor) {
@@ -1311,7 +1371,7 @@ html.dark #calendarPopup * {
             document.getElementById('detail-actions').innerHTML = buttonsHTML;
             const canViewFiles = isAuthor || isApproved; document.getElementById('files-block-container').classList.toggle('hidden', !canViewFiles); document.getElementById('upload-file-container').classList.toggle('hidden', !canViewFiles); document.getElementById('tasks-block-container').classList.toggle('hidden', !canViewFiles);
             loadProjectMembers(id, isAuthor); if (canViewFiles) { loadProjectFiles(id); loadTasks(id); }
-            const docContainer = document.getElementById('doc-link-container'); if (docContainer) { if (project.doc_url) { document.getElementById('doc-link-btn').href = project.doc_url; docContainer.classList.remove('hidden'); } else { docContainer.classList.add('hidden'); } }
+            const docContainer = document.getElementById('doc-link-container'); if (docContainer) { if (project.doc_url && (!project.is_completed || canViewFiles)) { document.getElementById('doc-link-btn').href = project.doc_url; docContainer.classList.remove('hidden'); } else { docContainer.classList.add('hidden'); } }
 
             document.getElementById('detailModal').classList.remove('hidden'); document.getElementById('detailModal').classList.add('flex'); document.body.style.overflow = 'hidden';
         }
@@ -1417,7 +1477,7 @@ html.dark #calendarPopup * {
         window.openRatingModal = function () { document.getElementById('rate-student-id').value = currentViewProfileId; document.getElementById('rate-value').value = ''; document.getElementById('rate-comment').value = ''; document.getElementById('ratingModal').classList.remove('hidden'); document.getElementById('ratingModal').classList.add('flex'); };
         document.getElementById('ratingForm')?.addEventListener('submit', async (e) => {
             e.preventDefault(); const studentId = document.getElementById('rate-student-id').value; const grade = parseInt(document.getElementById('rate-value').value); const comment = document.getElementById('rate-comment').value;
-            try { await supabaseClient.from('teacher_grades').insert([{ teacher_id: currentUser.id, student_id: studentId, grade: grade, comment: comment }]); alert("Оценка выставлена!"); document.getElementById('ratingModal').classList.add('hidden'); await loadGrades(); loadTierList(); } catch (err) { alert("Ошибка: " + err.message); }
+            try { await supabaseClient.from('teacher_grades').insert([{ teacher_id: currentUser.id, student_id: studentId, grade: grade, comment: comment }]); alert("Оценка выставлена!"); supabaseClient.from('notifications').insert([{ user_id: studentId, text: '⭐ Вам поставили оценку ' + grade + '/10' + (comment ? ': ' + comment : '') }]); document.getElementById('ratingModal').classList.add('hidden'); await loadGrades(); loadTierList(); } catch (err) { alert("Ошибка: " + err.message); }
         });
 
         document.getElementById('logoutBtnSettings')?.addEventListener('click', async () => { await supabaseClient.auth.signOut(); document.getElementById('settingsModal').classList.add('hidden'); });
@@ -1556,16 +1616,17 @@ html.dark #calendarPopup * {
         async function loadProjectFiles(projectId) { const list = document.getElementById('detail-files-list'); const noMsg = document.getElementById('no-files-msg'); list.innerHTML = ''; noMsg.classList.add('hidden'); try { const { data } = await supabaseClient.from('project_files').select('*').eq('project_id', projectId).order('created_at', { ascending: false }); if (!data || data.length === 0) { noMsg.classList.remove('hidden'); return; } for (const file of data) { let url = file.file_url; if (!url.startsWith('http')) { const { data: u } = await supabaseClient.storage.from('project-documents').createSignedUrl(file.file_url, 3600); if (u) url = u.signedUrl; } list.insertAdjacentHTML('beforeend', `<a href="${url}" target="_blank" class="flex justify-between items-center bg-white dark:bg-gray-600 p-2 rounded border text-xs text-blue-700 dark:text-blue-300 mb-1"><span class="truncate">📄 ${escapeHTML(file.file_name)}</span></a>`); } } catch (e) { console.error(e); } }
         document.getElementById('uploadFileForm')?.addEventListener('submit', async (e) => { e.preventDefault(); const file = document.getElementById('project-file-input').files[0]; if (!file || !currentDetailProjectId) return; if (file.size > 10 * 1024 * 1024) return alert("Файл > 10 МБ."); const btn = document.getElementById('uploadFileBtn'); btn.disabled = true; const fileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.\s_-]/g, '_')}`; try { const { error } = await supabaseClient.storage.from('project-documents').upload(fileName, file); if (error) throw error; await supabaseClient.from('project_files').insert([{ project_id: currentDetailProjectId, user_id: currentUser.id, file_name: file.name, file_url: fileName }]); document.getElementById('project-file-input').value = ''; loadProjectFiles(currentDetailProjectId); } catch (err) { alert("Ошибка загрузки файла!"); console.error(err); } btn.disabled = false; });
 
-        window.sendJoinRequest = async function (pid, aid) { if (!currentUser) return alert("Войдите!"); try { const { data } = await supabaseClient.from('join_requests').select('*').eq('project_id', pid).eq('user_id', currentUser.id).maybeSingle(); if (data) { if (data.status === 'pending') return alert("Ждите."); if (data.status === 'approved') return alert("Вы приняты."); if (data.status === 'rejected') { await supabaseClient.from('join_requests').update({ status: 'pending' }).eq('id', data.id); } } else { await supabaseClient.from('join_requests').insert([{ project_id: pid, user_id: currentUser.id, status: 'pending' }]); } alert("Заявка отправлена!"); const ch = supabaseClient.channel(`user_notifications_${aid}`); ch.subscribe(s => { if (s === 'SUBSCRIBED') { ch.send({ type: 'broadcast', event: 'new_request', payload: {} }); setTimeout(() => supabaseClient.removeChannel(ch), 1000); } }); document.getElementById('detailModal').classList.add('hidden'); } catch (err) { alert("Ошибка отправки заявки"); } }
+        window.sendJoinRequest = async function (pid, aid) { if (!currentUser) return alert("Войдите!"); try { const { data } = await supabaseClient.from('join_requests').select('*').eq('project_id', pid).eq('user_id', currentUser.id).maybeSingle(); if (data) { if (data.status === 'pending') return alert("Ждите."); if (data.status === 'approved') return alert("Вы приняты."); if (data.status === 'rejected') { await supabaseClient.from('join_requests').update({ status: 'pending' }).eq('id', data.id); } } else { await supabaseClient.from('join_requests').insert([{ project_id: pid, user_id: currentUser.id, status: 'pending' }]); } alert("Заявка отправлена!"); try { const pjN = allProjects.find(x => String(x.id) === String(pid)); supabaseClient.from('notifications').insert([{ user_id: aid, text: '📢 Новая заявка на «' + (pjN?.title || '') + '» от ' + (currentUser?.full_name || 'студента') }]); } catch (eN) {} const ch = supabaseClient.channel(`user_notifications_${aid}`); ch.subscribe(s => { if (s === 'SUBSCRIBED') { ch.send({ type: 'broadcast', event: 'new_request', payload: {} }); setTimeout(() => supabaseClient.removeChannel(ch), 1000); } }); document.getElementById('detailModal').classList.add('hidden'); } catch (err) { alert("Ошибка отправки заявки"); } }
 
         async function openRequests() { const list = document.getElementById('requestsList'); list.innerHTML = 'Загрузка...'; document.getElementById('requestsModal').classList.remove('hidden'); document.getElementById('requestsModal').classList.add('flex'); document.body.style.overflow = 'hidden'; mobileMenu.classList.add('hidden'); const myProjectIds = allProjects.filter(p => p.user_id === currentUser.id).map(p => p.id); if (myProjectIds.length === 0) return list.innerHTML = 'Нет проектов.'; try { const { data } = await supabaseClient.from('join_requests').select('*').in('project_id', myProjectIds).order('created_at', { ascending: false }); if (!data || data.length === 0) return list.innerHTML = 'Нет заявок.'; list.innerHTML = ''; data.forEach(req => { const project = allProjects.find(p => String(p.id) === String(req.project_id)); const userProfile = allProfiles.find(p => p.id === req.user_id); let statusBadge = req.status === 'approved' ? '<span class="text-green-600 font-bold text-xs">Принят</span>' : req.status === 'rejected' ? '<span class="text-red-600 font-bold text-xs">Отклонен</span>' : '<span class="text-yellow-600 font-bold text-xs">В ожидании</span>'; const btns = req.status === 'pending' ? `<div class="flex gap-1 mt-2"><button onclick="updateRequest(${req.id}, 'approved')" class="bg-green-500 text-white px-2 py-1 rounded text-xs">Принять</button><button onclick="updateRequest(${req.id}, 'rejected')" class="bg-red-500 text-white px-2 py-1 rounded text-xs">Отклонить</button></div>` : ''; list.insertAdjacentHTML('beforeend', `<div class="bg-white dark:bg-gray-700 p-3 rounded shadow-sm border dark:border-gray-600 mb-2"><div class="flex justify-between items-start mb-1"><div><p class="font-bold text-sm">${escapeHTML(userProfile?.full_name || 'Пользователь')}</p><p class="text-xs text-gray-500">Проект: <span class="font-medium text-blue-600">${escapeHTML(project?.title || 'Удален')}</span></p></div>${statusBadge}</div>${btns}</div>`); }); } catch (e) { list.innerHTML = "Ошибка"; } }
-        window.updateRequest = async function (reqId, newStatus) { await supabaseClient.from('join_requests').update({ status: newStatus }).eq('id', reqId); openRequests(); }
+        window.updateRequest = async function (reqId, newStatus) { try { const { data: req } = await supabaseClient.from('join_requests').select('*').eq('id', reqId).maybeSingle(); if (req) { const pjN = allProjects.find(x => String(x.id) === String(req.project_id)); supabaseClient.from('notifications').insert([{ user_id: req.user_id, text: (newStatus === 'approved' ? '✅ Вашу заявку на «' : '❌ Заявку на «') + (pjN?.title || '') + '» ' + (newStatus === 'approved' ? 'приняли!' : 'отклонили.') }]); } } catch (eN) {} await supabaseClient.from('join_requests').update({ status: newStatus }).eq('id', reqId); openRequests(); }
 
         window.editProject = function (id) {
             const p = allProjects.find(x => String(x.id) === String(id)); if (!p) return; editingProjectId = id; document.getElementById('modalTitle').innerText = "Редактировать"; document.getElementById('submitBtn').innerText = "Сохранить"; document.getElementById('input-title').value = p.title; document.getElementById('input-category').value = p.category || 'Другое'; document.getElementById('input-status').value = p.status || 'open'; { const range = (p.deadline || '').match(/с\s*(\d{2}\.\d{2}\.\d{4})\s*по\s*(\d{2}\.\d{2}\.\d{4})/i); document.getElementById('input-start').value = range ? range[1] : ''; document.getElementById('input-deadline').value = range ? range[2] : p.deadline; }
             document.getElementById('input-role').value = p.role; document.getElementById('input-desc').value = p.description || ''; document.getElementById('input-image').value = ''; if (p.image_url) { document.getElementById('current-image-preview').src = p.image_url; document.getElementById('current-image-container').classList.remove('hidden'); } else document.getElementById('current-image-container').classList.add('hidden');
             document.getElementById('input-max-participants').value = p.max_participants || '';
             document.getElementById('input-is-completed').value = p.is_completed ? 'true' : 'false';
+            const urgChk = document.getElementById('input-urgent'); if (urgChk) urgChk.checked = !!p.is_urgent;
             document.getElementById('input-doc-url').value = p.doc_url || '';
 
             document.getElementById('modal').classList.remove('hidden'); document.getElementById('modal').classList.add('flex'); document.getElementById('detailModal').classList.add('hidden');
@@ -1577,7 +1638,7 @@ html.dark #calendarPopup * {
             e.preventDefault(); const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.innerText = "Ждите..."; const titleVal = document.getElementById('input-title').value.trim(); const deadlineVal = document.getElementById('input-deadline').value.trim(); if (!titleVal) { alert("Введите тему проекта!"); btn.disabled = false; btn.innerText = "Опубликовать"; return; } if (!deadlineVal) { alert("Введите сроки!"); btn.disabled = false; btn.innerText = "Опубликовать"; return; } try {
                 const file = document.getElementById('input-image').files[0]; let imageUrl = null; if (file) { if (file.size > 10 * 1024 * 1024) throw new Error("Картинка > 10 МБ."); const fileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`; const { error: upErr } = await supabaseClient.storage.from('project-images').upload(fileName, file); if (upErr) throw upErr; imageUrl = supabaseClient.storage.from('project-images').getPublicUrl(fileName).data.publicUrl; } const projectData = {
                     title: titleVal, category: document.getElementById('input-category').value, status: document.getElementById('input-status').value, deadline: (document.getElementById('input-start')?.value.trim() ? 'с ' + document.getElementById('input-start').value.trim() + ' по ' : '') + deadlineVal,
-                    role: document.getElementById('input-role').value, description: document.getElementById('input-desc').value, max_participants: parseInt(document.getElementById('input-max-participants').value) || 0, is_completed: document.getElementById('input-is-completed').value === 'true', doc_url: document.getElementById('input-doc-url').value.trim()
+                    role: document.getElementById('input-role').value, description: document.getElementById('input-desc').value, max_participants: parseInt(document.getElementById('input-max-participants').value) || 0, is_completed: document.getElementById('input-is-completed').value === 'true', doc_url: document.getElementById('input-doc-url').value.trim(), is_urgent: document.getElementById('input-urgent')?.checked || false
                 }; if (editingProjectId) { const cur = allProjects.find(p => String(p.id) === String(editingProjectId)); let finalImg = document.getElementById('delete-image-checkbox').checked ? null : cur.image_url; if (file) finalImg = imageUrl; const { error } = await supabaseClient.from('projects').update({ ...projectData, image_url: finalImg }).eq('id', editingProjectId); if (error) throw error; } else { const { error } = await supabaseClient.from('projects').insert([{ ...projectData, user_id: currentUser.id, image_url: imageUrl }]); if (error) throw error; } document.getElementById('modal').classList.add('hidden'); document.getElementById('projectForm').reset(); editingProjectId = null; loadProjects(); localStorage.removeItem('project_draft');
             } catch (err) { alert("Ошибка: " + err.message); } finally { btn.disabled = false; btn.innerText = "Опубликовать"; }
         });
@@ -1657,7 +1718,48 @@ html.dark #calendarPopup * {
             });
         });
 
-        checkUser();// --- Календарь для дат: кнопка 📅 у полей «Начало» и «Сроки» ---
+        
+        // ==================== НОВЫЕ ФИЧИ ====================
+        // Конфетти при публикации
+        document.getElementById('projectForm')?.addEventListener('submit', () => { if (window.confetti) confetti({ particleCount: 150, spread: 80, origin: { y: 0.7 }, colors: ['#3b82f6', '#8b5cf6', '#f59e0b', '#10b981'] }); });
+
+        // Что нового
+        const CHANGELOG = [{ date: '11.12.2026', items: ['Календарь для дат и формат «с … по …»', 'Колокольчик уведомлений и счётчик «Онлайн»', 'Конфетти, тултипы, бейдж «Срочно», отсчёт дедлайна', 'Прогресс заполнения профиля', 'Витрина завершённых проектов с защитой материалов'] }];
+        document.getElementById('changelogBtn')?.addEventListener('click', () => { document.getElementById('changelogList').innerHTML = CHANGELOG.map(v => `<div><div class="font-bold text-indigo-600 dark:text-indigo-300 mb-1">${v.date}</div><ul class="list-disc pl-5 space-y-1">${v.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join(''); const m = document.getElementById('changelogModal'); m.classList.remove('hidden'); m.classList.add('flex'); });
+        document.getElementById('closeChangelogBtn')?.addEventListener('click', () => { const m = document.getElementById('changelogModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+
+        // Чип дедлайна на карточках
+        function getDeadlineChip(deadlineStr) { const matches = (deadlineStr || '').match(/\d{2}\.\d{2}\.\d{4}/g); if (!matches || matches.length === 0) return null; const m = matches[matches.length - 1].match(/(\d{2})\.(\d{2})\.(\d{4})/); const d = new Date(m[3], m[2] - 1, m[1]); if (isNaN(d)) return null; const days = Math.ceil((d - new Date().setHours(0, 0, 0, 0)) / 86400000); if (days < 0) return { text: '⏳ дедлайн прошёл', cls: '#6b7280' }; if (days === 0) return { text: '⏳ дедлайн сегодня!', cls: '#ef4444' }; if (days <= 7) return { text: `⏳ ${days} дн. до дедлайна`, cls: '#ef4444' }; return { text: `⏳ ${days} дн. до дедлайна`, cls: '#3b82f6' }; }
+
+        // Уведомления
+        const notifState = { items: [], unread: 0 };
+        async function loadNotifications() { if (!currentUser) return; try { const { data } = await supabaseClient.from('notifications').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(50); if (data) { notifState.items = data; notifState.unread = data.filter(n => !n.is_read).length; renderBellDot(); } } catch (e) { } }
+        function renderBellDot() { const dot = document.getElementById('bellDot'); if (!dot) return; if (notifState.unread > 0) { dot.classList.remove('hidden'); dot.innerText = notifState.unread > 9 ? '9+' : notifState.unread; } else dot.classList.add('hidden'); }
+        function renderNotifList() { const list = document.getElementById('notifList'); if (!list) return; if (notifState.items.length === 0) { list.innerHTML = '<p class="text-sm text-gray-500 text-center py-6">Пока пусто. Здесь появятся заявки, ответы и оценки.</p>'; return; } list.innerHTML = notifState.items.map(n => `<div class="notif-item ${n.is_read ? '' : 'unread'}" data-id="${n.id}"><div class="text-sm font-medium">${escapeHTML(n.text)}</div><div class="text-[11px] text-gray-500 mt-1">${new Date(n.created_at).toLocaleString('ru-RU')}</div></div>`).join(''); list.querySelectorAll('.notif-item').forEach(el => el.addEventListener('click', async () => { const id = el.getAttribute('data-id'); const n = notifState.items.find(x => String(x.id) === String(id)); if (n && !n.is_read) { await supabaseClient.from('notifications').update({ is_read: true }).eq('id', id); n.is_read = true; notifState.unread = Math.max(0, notifState.unread - 1); renderBellDot(); el.classList.remove('unread'); } })); }
+        supabaseClient.channel('notif-realtime').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications' }, payload => { if (!currentUser || payload.new.user_id !== currentUser.id) return; notifState.items.unshift(payload.new); if (!payload.new.is_read) { notifState.unread++; renderBellDot(); showToast('🔔 ' + payload.new.text); } }).subscribe();
+        document.getElementById('bellBtn')?.addEventListener('click', () => { const m = document.getElementById('notifModal'); if (m.classList.contains('hidden')) { renderNotifList(); m.classList.remove('hidden'); m.classList.add('flex'); } else { m.classList.add('hidden'); m.classList.remove('flex'); } });
+        document.getElementById('closeNotifBtn')?.addEventListener('click', () => { const m = document.getElementById('notifModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+        document.getElementById('markAllReadBtn')?.addEventListener('click', async () => { const unread = notifState.items.filter(n => !n.is_read); if (unread.length) await supabaseClient.from('notifications').update({ is_read: true }).in('id', unread.map(n => n.id)); notifState.items.forEach(n => n.is_read = true); notifState.unread = 0; renderBellDot(); renderNotifList(); });
+
+        // Онлайн-счётчик
+        function updateOnlineBadge() { const badge = document.getElementById('onlineBadge'), cnt = document.getElementById('onlineCount'); if (!badge || !cnt) return; if (!currentUser) { badge.style.display = 'none'; return; } badge.style.display = 'flex'; cnt.innerText = 'Онлайн: ' + Math.max(onlineUsers.length, 1); }
+        setInterval(updateOnlineBadge, 4000);
+
+        // Прогресс профиля
+        const PROFILE_FIELDS = ['profile-name', 'profile-academic', 'profile-skills', 'profile-university', 'profile-faculty', 'profile-advisor', 'profile-achievements', 'profile-bio'];
+        function updateProfileProgress() { const filled = PROFILE_FIELDS.filter(id => (document.getElementById(id)?.value || '').trim()).length; const hasAvatar = !document.getElementById('profile-avatar-preview')?.classList.contains('hidden'); const pct = Math.round((filled + (hasAvatar ? 1 : 0)) / (PROFILE_FIELDS.length + 1) * 100); const fill = document.getElementById('profileProgressFill'), lbl = document.getElementById('profileProgressLabel'); if (fill) fill.style.width = pct + '%'; if (lbl) lbl.innerText = 'Профиль заполнен на ' + pct + '%' + (pct < 100 ? ' — заполните ещё!' : ' 🎉'); }
+        document.getElementById('profileForm')?.addEventListener('input', updateProfileProgress);
+        setInterval(() => { if (currentUser) updateProfileProgress(); }, 3000);
+
+        // Витрина завершённых проектов
+        document.getElementById('showcaseBtn')?.addEventListener('click', async () => { const list = document.getElementById('showcaseList'); list.innerHTML = '<p class="text-sm text-gray-500 text-center py-6">Загрузка…</p>'; const m = document.getElementById('showcaseModal'); m.classList.remove('hidden'); m.classList.add('flex'); try { const { data: done } = await supabaseClient.from('projects').select('*').eq('is_completed', true).order('created_at', { ascending: false }).limit(50); if (!done || done.length === 0) { list.innerHTML = '<p class="text-sm text-gray-500 text-center py-6">Пока нет завершённых проектов. Завершите первый — он появится здесь 🏆</p>'; return; } list.innerHTML = done.map(p => { const a = allProfiles.find(pr => pr.id === p.user_id); const dd = (p.deadline || '').match(/\d{2}\.\d{2}\.\d{4}/g); return `<div class="border border-gray-200 dark:border-gray-700 rounded-xl p-4"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="badge-original">Оригинал • ${p.created_at ? new Date(p.created_at).toLocaleDateString('ru-RU') : ''}</span><span class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded font-bold">${escapeHTML(p.category || '')}</span></div><div class="font-bold text-lg">${escapeHTML(p.title)}</div><div class="text-sm text-gray-500 mt-1">Автор: ${escapeHTML(a?.full_name || 'Аноним')}${dd ? ' • сроки: ' + dd.join(' — ') : ''}</div><p class="text-sm mt-2 whitespace-pre-wrap text-wrap-fix">${escapeHTML((p.description || '').slice(0, 200))}${(p.description || '').length > 200 ? '…' : ''}</p><p class="text-xs text-gray-400 mt-2">🔒 Полные материалы и ссылку на работу видит только команда проекта.</p></div>`; }).join(''); } catch (e) { list.innerHTML = '<p class="text-sm text-red-500 text-center py-6">Не удалось загрузить витрину.</p>'; } });
+        document.getElementById('closeShowcaseBtn')?.addEventListener('click', () => { const m = document.getElementById('showcaseModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+
+        // Загрузка уведомлений после входа
+        const _origCheckUser = checkUser;
+        checkUser = function () { _origCheckUser(); setTimeout(() => { loadNotifications(); updateOnlineBadge(); updateProfileProgress(); }, 1500); };
+
+checkUser();// --- Календарь для дат: кнопка 📅 у полей «Начало» и «Сроки» ---
         let calTargetId = null, calYear = 0, calMonth = 0;
        window.openCalendar = function(targetId, btn) {
     calTargetId = targetId;
